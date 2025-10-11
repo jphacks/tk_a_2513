@@ -116,7 +116,7 @@ struct PostCardView: View {
                 }
             }
             .padding(.trailing, 16)
-            .padding(.bottom, 120)
+            .padding(.bottom, 140)
             .frame(maxWidth: .infinity, alignment: .trailing)
         }
     }
