@@ -10,7 +10,7 @@ struct TimelineView: View {
         ZStack {
             Color.black.ignoresSafeArea()
             
-            ScrollView {
+            ScrollView(.vertical) {
                 LazyVStack(spacing: 0) {
                     ForEach(viewModel.posts, id: \.id) { post in
                         PostCardView(
@@ -24,10 +24,15 @@ struct TimelineView: View {
                             }
                         )
                         .frame(height: UIScreen.main.bounds.height)
+                        .containerRelativeFrame([.horizontal, .vertical])
+                        .clipped()
                     }
                 }
+                .scrollTargetLayout()
             }
             .scrollIndicators(.hidden)
+            .scrollTargetBehavior(.paging)
+            .ignoresSafeArea()
             
             // 投稿ボタン
             VStack {
