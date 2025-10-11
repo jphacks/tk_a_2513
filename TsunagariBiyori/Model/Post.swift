@@ -7,7 +7,8 @@ struct Post {
     let userName: String
     let userAvatar: UIImage?
     var content: String
-    var image: String?
+    var emoji: String?
+    let imageData: Data?        // ← 画像データ（追加）
     let timestamp: Date
     let distance: String
     var reactions: Reactions
@@ -20,7 +21,8 @@ struct Post {
         userName: String,
         userAvatar: UIImage? = nil,
         content: String,
-        image: String? = nil,
+        emoji: String? = nil,
+        imageData: Data? = nil,
         timestamp: Date = Date(),
         distance: String,
         reactions: Reactions = Reactions(),
@@ -32,7 +34,8 @@ struct Post {
         self.userName = userName
         self.userAvatar = userAvatar ?? UIImage(systemName: "person.fill")
         self.content = content
-        self.image = image
+        self.emoji = emoji
+        self.imageData = imageData
         self.timestamp = timestamp
         self.distance = distance
         self.reactions = reactions

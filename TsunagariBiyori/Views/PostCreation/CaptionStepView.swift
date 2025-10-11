@@ -120,3 +120,7 @@ extension View {
         self.modifier(KeyboardDismissModifier())
     }
 }
+
+#Preview {
+    TimelineView()
+}

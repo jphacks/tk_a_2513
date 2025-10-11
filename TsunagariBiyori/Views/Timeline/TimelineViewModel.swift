@@ -100,7 +100,7 @@ class TimelineViewModel: ObservableObject {
                 userName: "佐藤さん",
                 userAvatar: UIImage(systemName: "person.fill"),
                 content: "",
-                image: "🌸",
+                emoji: "🌸",
                 timestamp: calendar.date(byAdding: .hour, value: -4, to: now)!,
                 distance: "480m",
                 reactions: Reactions(like: 8, clap: 1, flower: 6),
