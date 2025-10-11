@@ -46,7 +46,7 @@ struct TimelineView: View {
                                 startPoint: .topLeading,
                                 endPoint: .bottomTrailing
                             )
-                            .frame(width: 80, height: 80)
+                            .frame(width: 70, height: 70)
                             .clipShape(Circle())
                             .shadow(color: .black.opacity(0.3), radius: 10, x: 0, y: 5)
                             
@@ -56,8 +56,8 @@ struct TimelineView: View {
                                 .offset(y: -2)
                         }
                     }
-                    .padding(.trailing, 32)
-                    .padding(.bottom, 100)
+                    .padding(.trailing, 20)
+                    .padding(.bottom, 10)
                 }
             }
         }
