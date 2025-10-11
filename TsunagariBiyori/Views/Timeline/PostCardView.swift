@@ -100,7 +100,7 @@ struct PostCardView: View {
                     isActive: post.userReaction == .flower,
                     activeColor: .pink
                 ) {
-                    if post.userReaction != .clap {
+                    if post.userReaction != .flower{
                             SoundPlayer.playSound(named: "amazedSound")
                         }
                     onReaction(.flower)
