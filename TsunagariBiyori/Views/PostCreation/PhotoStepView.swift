@@ -1,7 +1,10 @@
 import SwiftUI
+import PhotosUI
 
 struct PhotoStepView: View {
     @ObservedObject var viewModel: PostCreationViewModel
+    @State private var selectedItem: PhotosPickerItem? = nil
+    @State private var selectedImage: UIImage? = nil
     
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -14,6 +17,37 @@ struct PhotoStepView: View {
                 .font(.system(size: 22))
                 .foregroundColor(.gray)
                 .lineSpacing(6)
+            
+            PhotosPicker (
+                selection: $selectedItem,
+                matching: .images,
+                photoLibrary: .shared()
+            ) {
+                HStack{
+                    Image(systemName: "photo.on.rectangle")
+                        .font(.system(size: 26))
+                    Text("写真を投稿")
+                        .font(.system(size: 22, weight: .semibold))
+                }
+                .frame(maxWidth: .infinity)
+                .padding()
+                .background(Color.blue)
+                .cornerRadius(14)
+                .foregroundColor(.white)
+            }
+            .onChange(of: selectedItem) { newItem in
+                loadTransferable(from: newItem)
+            }
+            
+            // 🖼 選択した写真のプレビュー
+            if let image = selectedImage {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(height: 200)
+                    .cornerRadius(14)
+                    .clipped()
+            }
             
             // スタンプ選択
             VStack(alignment: .leading, spacing: 16) {
@@ -53,4 +87,20 @@ struct PhotoStepView: View {
             .padding(.top, 20)
         }
     }
+    private func loadTransferable(from item: PhotosPickerItem?) {
+        Task {
+            if let data = try? await item?.loadTransferable(type: Data.self),
+               let image = UIImage(data: data) {
+                await MainActor.run {
+                    self.selectedImage = image
+                    // 🔁 ViewModel側で画像保持したい場合はここで渡す
+                    viewModel.selectedImage = image
+                }
+            }
+        }
+    }
+}
+
+#Preview {
+    TimelineView()
 }

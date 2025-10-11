@@ -7,9 +7,19 @@ struct PostCardView: View {
     
     var body: some View {
         ZStack {
-            // 背景エフェクト
-            if let image = post.image {
-                Text(image)
+            // MARK: - 背景エフェクト（画像 or 絵文字）
+            if let data = post.imageData,
+               let uiImage = UIImage(data: data) {
+                // 写真背景（ぼかし＋薄く）
+                Image(uiImage: uiImage)
+                    .resizable()
+                    .scaledToFill()
+                    .blur(radius: 80)
+                    .opacity(0.25)
+                    .ignoresSafeArea()
+            } else if let emoji = post.emoji {
+                // 絵文字背景
+                Text(emoji)
                     .font(.system(size: 300))
                     .blur(radius: 100)
                     .opacity(0.2)
@@ -47,8 +57,18 @@ struct PostCardView: View {
                 
                 // コンテンツ
                 VStack(spacing: 24) {
-                    if let image = post.image {
-                        Text(image)
+                    if let data = post.imageData,
+                       let uiImage = UIImage(data: data) {
+                        // 投稿画像を中央に表示
+                        Image(uiImage: uiImage)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(maxHeight: 300)
+                            .cornerRadius(20)
+                            .shadow(radius: 10)
+                    } else if let emoji = post.emoji {
+                        // 絵文字投稿
+                        Text(emoji)
                             .font(.system(size: 150))
                     }
                     
@@ -120,4 +140,8 @@ struct PostCardView: View {
             .frame(maxWidth: .infinity, alignment: .trailing)
         }
     }
+}
+
+#Preview {
+    TimelineView()
 }
