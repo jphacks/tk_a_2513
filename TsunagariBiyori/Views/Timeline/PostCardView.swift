@@ -76,6 +76,9 @@ struct PostCardView: View {
                     isActive: post.userReaction == .like,
                     activeColor: .red
                 ) {
+                    if post.userReaction != .like {
+                            SoundPlayer.playSound(named: "likeSound")
+                        }
                     onReaction(.like)
                 }
                 
@@ -85,6 +88,9 @@ struct PostCardView: View {
                     isActive: post.userReaction == .clap,
                     activeColor: .yellow
                 ) {
+                    if post.userReaction != .clap {
+                            SoundPlayer.playSound(named: "sparkSound")
+                        }
                     onReaction(.clap)
                 }
                 
@@ -94,6 +100,9 @@ struct PostCardView: View {
                     isActive: post.userReaction == .flower,
                     activeColor: .pink
                 ) {
+                    if post.userReaction != .clap {
+                            SoundPlayer.playSound(named: "amazedSound")
+                        }
                     onReaction(.flower)
                 }
                 
