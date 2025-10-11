@@ -1,0 +1,27 @@
+# Build stage
+FROM golang:1.24.2-alpine AS builder
+LABEL authors="obashion"
+
+WORKDIR /build
+
+COPY app/go.mod app/go.sum ./
+RUN go mod download
+
+COPY app ./app
+
+WORKDIR /build/app
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /build/tunagari ./main.go
+
+
+# Final stage
+FROM alpine:3.19
+
+WORKDIR /app
+
+COPY --from=builder /build/tunagari /app/tunagari
+ENV GIN_MODE=release
+
+# 実行
+ENTRYPOINT ["/app/tunagari"]
+
+EXPOSE 8000
