@@ -21,7 +21,7 @@ struct CaptionStepView: View {
                 .scrollContentBackground(.hidden)
                 .background(Color(white: 0.15))
                 .cornerRadius(16)
-                .frame(height: 300)
+                .frame(height: 220)
                 .padding(4)
                 .overlay(
                     RoundedRectangle(cornerRadius: 16)
@@ -34,6 +34,16 @@ struct CaptionStepView: View {
                     .foregroundColor(.gray)
                     .italic()
             }
+            Spacer()
         }
+        .padding(.horizontal, 24)
+        .padding(.top, 60)
     }
+}
+
+#Preview {
+    let dummyViewModel = PostCreationViewModel()
+    dummyViewModel.caption = ""
+    return CaptionStepView(viewModel: dummyViewModel)
+        .background(Color.black)
 }
