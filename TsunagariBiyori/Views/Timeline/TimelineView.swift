@@ -19,7 +19,9 @@ struct TimelineView: View {
                                 viewModel.toggleReaction(type, for: post)
                             },
                             onCommentTap: {
-                                selectedPost = post
+                                DispatchQueue.main.async {
+                                    selectedPost = post
+                                }
                                 showComments = true
                             }
                         )
