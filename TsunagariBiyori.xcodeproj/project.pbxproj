@@ -30,7 +30,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		940A0BE02E9AE58C0092E2FB /* Exceptions for "TsunagariBiyori" folder in "TsunagariBiyori" target */ = {
+		0F3F4C0F2E9AFD3900E54F54 /* Exceptions for "TsunagariBiyori" folder in "TsunagariBiyori" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -43,7 +43,7 @@
 		940A0AFE2E9A31290092E2FB /* TsunagariBiyori */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				940A0BE02E9AE58C0092E2FB /* Exceptions for "TsunagariBiyori" folder in "TsunagariBiyori" target */,
+				0F3F4C0F2E9AFD3900E54F54 /* Exceptions for "TsunagariBiyori" folder in "TsunagariBiyori" target */,
 			);
 			path = TsunagariBiyori;
 			sourceTree = "<group>";
