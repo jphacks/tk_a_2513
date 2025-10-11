@@ -5,6 +5,8 @@ struct PostCardView: View {
     let onReaction: (ReactionType) -> Void
     let onCommentTap: () -> Void
     
+    @State private var yOffsets: [CGFloat] = [0, 0, 0]
+    
     var body: some View {
         ZStack {
             // 背景エフェクト
@@ -77,8 +79,8 @@ struct PostCardView: View {
                     activeColor: .red
                 ) {
                     if post.userReaction != .like {
-                            SoundPlayer.playSound(named: "likeSound")
-                        }
+                        SoundPlayer.playSound(named: "likeSound")
+                    }
                     onReaction(.like)
                 }
                 
@@ -89,8 +91,8 @@ struct PostCardView: View {
                     activeColor: .yellow
                 ) {
                     if post.userReaction != .clap {
-                            SoundPlayer.playSound(named: "sparkSound")
-                        }
+                        SoundPlayer.playSound(named: "sparkSound")
+                    }
                     onReaction(.clap)
                 }
                 
@@ -101,8 +103,8 @@ struct PostCardView: View {
                     activeColor: .pink
                 ) {
                     if post.userReaction != .flower{
-                            SoundPlayer.playSound(named: "amazedSound")
-                        }
+                        SoundPlayer.playSound(named: "amazedSound")
+                    }
                     onReaction(.flower)
                 }
                 
@@ -118,6 +120,51 @@ struct PostCardView: View {
             .padding(.trailing, 16)
             .padding(.bottom, 120)
             .frame(maxWidth: .infinity, alignment: .trailing)
+            
+            HStack {
+                ForEach(0..<3, id: \.self) { index in
+                    VStack {
+                        ZStack {
+                            Circle()
+                                .fill(.black.opacity(0.5))
+                                .frame(width: 60, height: 60)
+                            Circle()
+                                .fill(.white)
+                                .frame(width: 50, height: 50)
+                        }
+                        .shadow(radius: 1.0)
+                        Text("xxx")
+                            .font(.caption2)
+                            .foregroundStyle(.white)
+
+                    }
+                    .offset(x: -CGFloat(index * 20))
+                    .offset(y: yOffsets[index])
+                    .animation(.easeInOut(duration: 2)
+                        .repeatForever(autoreverses: true)
+                        .delay(Double.random(in: 0...1)), value: yOffsets[index])
+                }
+                .offset(x: 20)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+            .padding()
+        }
+        .onAppear {
+            Timer.scheduledTimer(withTimeInterval: 2.0, repeats: true) { _ in
+                for i in 0..<3 {
+                    withAnimation {
+                        yOffsets[i] = CGFloat.random(in: -10...10)
+                    }
+                }
+            }
         }
     }
+}
+
+#Preview {
+    PostCardView(post: Post(userName: "ショーン", userAvatar: "", content: "test", distance: "100")) { ReactionType in
+    } onCommentTap: {
+    }
+        .background(Color.black)
+    
 }
