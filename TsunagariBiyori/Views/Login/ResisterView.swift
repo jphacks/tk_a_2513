@@ -9,7 +9,9 @@ struct ResisterView: View {
             ProgressView()
         }
         .onAppear {
-            viewModel.resisterUser()
+            Task {
+                await viewModel.resisterUser()
+            }
         }
     }
 }

@@ -5,9 +5,14 @@ struct CommentRowView: View {
     
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            Text(comment.userAvatar)
-                .font(.system(size: 40))
-            
+            if let avatarImage = comment.userAvatar {
+                Image(uiImage: avatarImage)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 40, height: 40)
+                    .foregroundColor(.white)
+            }
+
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 12) {
                     Text(comment.userName)
