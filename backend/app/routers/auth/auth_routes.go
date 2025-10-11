@@ -2,7 +2,7 @@ package auth
 
 import (
 	"backend/config"
-	"backend/service/auth"
+	"backend/controllers/auth"
 
 	"github.com/gin-gonic/gin"
 )

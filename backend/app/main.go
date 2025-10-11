@@ -4,6 +4,9 @@ import (
 	"backend/config"
 	database "backend/migrations"
 	"backend/routers/auth"
+	"backend/routers/comment"
+	"backend/routers/like"
+	"backend/routers/post"
 	"log"
 	"os"
 
@@ -28,6 +31,9 @@ func main() {
 	router := gin.Default()
 
 	auth.SetupAuthRoutes(router, cfg)
+	post.SetupPostRoutes(router, cfg)
+	like.SetupLikeRoutes(router, cfg)
+	comment.SetupCommentRoutes(router, cfg)
 
 	if err := router.Run(":" + cfg.Server.Port); err != nil {
 		log.Fatalf("Failed to start server: %v", err)

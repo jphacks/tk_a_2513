@@ -6,6 +6,9 @@ import (
 	"os"
 	"time"
 
+	"backend/models/comment"
+	"backend/models/like"
+	"backend/models/post"
 	"backend/models/user"
 
 	"gorm.io/driver/postgres"
@@ -45,6 +48,9 @@ func InitDB() {
 
 	err = DB.AutoMigrate(
 		&user.User{},
+		&post.Post{},
+		&like.Like{},
+		&comment.Comment{},
 	)
 
 	if err != nil {

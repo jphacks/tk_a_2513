@@ -3,9 +3,10 @@ package gis
 import (
 	"database/sql/driver"
 	"fmt"
-	"github.com/paulmach/orb"
 	"strconv"
 	"strings"
+
+	"github.com/paulmach/orb"
 )
 
 type PostGISPoint struct {
@@ -27,6 +28,7 @@ func (p *PostGISPoint) Scan(value interface{}) error {
 
 	switch v := value.(type) {
 	case string:
+		// PostGISのWKT形式をパース
 		if strings.HasPrefix(v, "POINT(") && strings.HasSuffix(v, ")") {
 			coords := strings.TrimPrefix(v, "POINT(")
 			coords = strings.TrimSuffix(coords, ")")
@@ -40,8 +42,16 @@ func (p *PostGISPoint) Scan(value interface{}) error {
 				}
 			}
 		}
+		// Well-Known Binary (WKB) の16進数文字列の場合
+		if len(v) > 0 && !strings.Contains(v, " ") {
+			// WKBの処理は複雑なので、とりあえずエラーを返す
+			return fmt.Errorf("WKB format not supported yet: %s", v)
+		}
 	case []byte:
 		return p.Scan(string(v))
+	default:
+		// デバッグ用：実際の値の型と内容を出力
+		return fmt.Errorf("cannot scan %T (%v) into PostGISPoint", value, value)
 	}
 
 	return fmt.Errorf("cannot scan %T into PostGISPoint", value)
