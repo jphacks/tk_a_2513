@@ -1,0 +1,13 @@
+import SwiftUI
+
+struct StepIndicator: View {
+    let isActive: Bool
+    let isCompleted: Bool
+    
+    var body: some View {
+        Rectangle()
+            .fill(isActive || isCompleted ? Color.blue : Color.gray.opacity(0.3))
+            .frame(height: 6)
+            .cornerRadius(3)
+    }
+}
