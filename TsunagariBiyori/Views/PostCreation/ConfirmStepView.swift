@@ -10,7 +10,6 @@ struct ConfirmStepView: View {
                 .foregroundColor(.white)
                 .lineSpacing(8)
             
-            // プレビュー
             VStack(spacing: 0) {
                 HStack {
                     Text("👤")
@@ -35,10 +34,40 @@ struct ConfirmStepView: View {
                 }
                 .padding(24)
                 
-                if !viewModel.selectedEmoji.isEmpty {
+                if let uiImage = viewModel.selectedImage {
+                    Image(uiImage: uiImage)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(height: 240)
+                        .clipped()
+                        .overlay(alignment: .topTrailing) {
+                            Button {
+                                viewModel.clearSelectedImage()
+                            } label: {
+                                Image(systemName: "xmark.circle.fill")
+                                    .font(.system(size: 24))
+                                    .foregroundColor(.white)
+                                    .padding(8)
+                            }
+                        }
+                        .accessibilityLabel("選択した写真のプレビュー")
+                        .padding(.bottom, 8)
+                    
+                } else if !viewModel.selectedEmoji.isEmpty {
+                    // 写真がなく絵文字が選択されている場合
                     Text(viewModel.selectedEmoji)
                         .font(.system(size: 120))
                         .padding(.vertical, 24)
+                        .accessibilityLabel("選択したスタンプ")
+                } else {
+                    // どちらもない場合（仕様に応じて非表示でもOK）
+                    HStack(spacing: 8) {
+                        Image(systemName: "photo")
+                        Text("写真やスタンプはありません（任意）")
+                    }
+                    .font(.system(size: 18))
+                    .foregroundColor(.white.opacity(0.7))
+                    .padding(.vertical, 24)
                 }
                 
                 if !viewModel.caption.isEmpty {

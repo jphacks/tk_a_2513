@@ -37,3 +37,7 @@ struct CaptionStepView: View {
         }
     }
 }
+
+#Preview {
+    TimelineView()
+}
