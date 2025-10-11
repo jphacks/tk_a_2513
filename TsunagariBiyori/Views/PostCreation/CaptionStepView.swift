@@ -1,6 +1,54 @@
 import SwiftUI
 import UIKit
 
+// MARK: - CaptionStepView
+struct CaptionStepView: View {
+    @ObservedObject var viewModel: PostCreationViewModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("今日の出来事を\n書いてみましょう")
+                .font(.system(size: 28, weight: .bold))
+                .foregroundColor(.white)
+                .lineSpacing(6)
+
+            ZStack(alignment: .topLeading) {
+                TextEditorWithDoneButton(text: $viewModel.caption)
+                    .frame(height: 200)
+                    .cornerRadius(12)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(Color.blue.opacity(0.3), lineWidth: 2)
+                    )
+
+                if viewModel.caption.isEmpty {
+                    Text("例: 今日は天気が良かったので、公園を散歩しました")
+                        .font(.system(size: 18))
+                        .foregroundColor(.gray)
+                        .italic()
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 12)
+                }
+            }
+
+            Spacer()
+        }
+        .dismissKeyboardOnTap()
+    }
+}
+
+#Preview {
+    let vm = PostCreationViewModel()
+    return CaptionStepView(viewModel: vm)
+        .background(Color(red: 0.1, green: 0.1, blue: 0.1))
+        .ignoresSafeArea(.keyboard)
+}
+
+
+
+
+
+
 // MARK: - TextEditorWithDoneButton（UITextViewラッパー）
 struct TextEditorWithDoneButton: UIViewRepresentable {
     @Binding var text: String
@@ -71,52 +119,4 @@ extension View {
     func dismissKeyboardOnTap() -> some View {
         self.modifier(KeyboardDismissModifier())
     }
-}
-
-// MARK: - CaptionStepView
-struct CaptionStepView: View {
-    @ObservedObject var viewModel: PostCreationViewModel
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("今日の出来事を\n書いてみましょう")
-                .font(.system(size: 28, weight: .bold))
-                .foregroundColor(.white)
-                .lineSpacing(6)
-
-            Text("ご近所の方に向けて、今日のできごとや気持ちを自由に書いてください")
-                .font(.system(size: 18))
-                .foregroundColor(.gray)
-                .lineSpacing(4)
-
-            ZStack(alignment: .topLeading) {
-                TextEditorWithDoneButton(text: $viewModel.caption)
-                    .frame(height: 200)
-                    .cornerRadius(12)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12)
-                            .stroke(Color.blue.opacity(0.3), lineWidth: 2)
-                    )
-
-                if viewModel.caption.isEmpty {
-                    Text("例: 今日は天気が良かったので、公園を散歩しました")
-                        .font(.system(size: 18))
-                        .foregroundColor(.gray)
-                        .italic()
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 12)
-                }
-            }
-
-            Spacer()
-        }
-        .dismissKeyboardOnTap()
-    }
-}
-
-#Preview {
-    let vm = PostCreationViewModel()
-    return CaptionStepView(viewModel: vm)
-        .background(Color(red: 0.1, green: 0.1, blue: 0.1))
-        .ignoresSafeArea(.keyboard)
 }
