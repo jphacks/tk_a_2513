@@ -18,6 +18,7 @@ class LoginViewModel: NSObject, ObservableObject {
     @Published var longitude: Double?
     @Published var locationPermissionDenied = false
     @Published var isLoadingLocation = false
+    @Published var isRegistrationComplete = false
 
     private var countdownTimer: Timer?
     private let locationManager = CLLocationManager()
@@ -62,11 +63,30 @@ class LoginViewModel: NSObject, ObservableObject {
         }
     }
     
-    func resisterUser() {
-        // TODO: 実際の登録処理を実装
-        print("User Registered: \(userName), Lat: \(String(describing: latitude)), Lon: \(String(describing: longitude)), Icon: \(String(describing: iconImage != nil))")
-        let userID = UUID().uuidString
-        UserDefaults.standard.set(userID, forKey: UserDefaultsKey.userID)
+    func resisterUser() async {
+        let repository = UserRepository()
+        guard let latitude, let longitude else { return }
+        do {
+            let response = try await repository.createUser(
+                name: userName,
+                profileUrl: "https://example.com/profile",
+                latitude: latitude,
+                longitude: longitude
+            )
+            UserDefaults.standard.set(response.user.uid, forKey: UserDefaultsKey.userID)
+            UserDefaults.standard.set(response.user.profileUrl, forKey: UserDefaultsKey.profileURL)
+            UserDefaults.standard.set(response.user.latitude, forKey: UserDefaultsKey.latitude)
+            UserDefaults.standard.set(response.user.longitude, forKey: UserDefaultsKey.longitude)
+            UserDefaults.standard.set(response.user.name, forKey: UserDefaultsKey.userName)
+            dump(response)
+
+            // UserDefaults保存完了後、登録完了フラグを立てる
+            print("✅ Registration completed, navigating to Timeline")
+            isRegistrationComplete = true
+
+        } catch {
+            print("❌ Registration error: \(error)")
+        }
     }
 }
 

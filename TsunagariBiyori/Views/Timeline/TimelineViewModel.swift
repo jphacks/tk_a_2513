@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import UIKit
 
 @MainActor
 class TimelineViewModel: ObservableObject {
@@ -7,7 +8,7 @@ class TimelineViewModel: ObservableObject {
     @Published var isLoading = false
     @Published var errorMessage: String?
     
-    private let currentUser = User(name: "あなた", avatar: "👤")
+    private let currentUser = User(name: "あなた", avatar: UIImage(systemName: "person.fill"))
     
     init() {
         loadMockData()
@@ -75,7 +76,7 @@ class TimelineViewModel: ObservableObject {
         posts = [
             Post(
                 userName: "田中さん",
-                userAvatar: "👴",
+                userAvatar: UIImage(systemName: "person.fill"),
                 content: "今日は朝から公園を散歩してきました。桜がきれいに咲いていて気持ちよかったです。",
                 timestamp: calendar.date(byAdding: .hour, value: -2, to: now)!,
                 distance: "250m",
@@ -83,13 +84,13 @@ class TimelineViewModel: ObservableObject {
                 comments: [
                     Comment(
                         userName: "山田さん",
-                        userAvatar: "👵",
+                        userAvatar: UIImage(systemName: "person.fill"),
                         text: "いいですね！私も行ってみます",
                         timestamp: calendar.date(byAdding: .hour, value: -1, to: now)!
                     ),
                     Comment(
                         userName: "伊藤さん",
-                        userAvatar: "👴",
+                        userAvatar: UIImage(systemName: "person.fill"),
                         text: "桜きれいでしたね",
                         timestamp: calendar.date(byAdding: .minute, value: -30, to: now)!
                     )
@@ -97,7 +98,7 @@ class TimelineViewModel: ObservableObject {
             ),
             Post(
                 userName: "佐藤さん",
-                userAvatar: "👵",
+                userAvatar: UIImage(systemName: "person.fill"),
                 content: "",
                 image: "🌸",
                 timestamp: calendar.date(byAdding: .hour, value: -4, to: now)!,
@@ -107,7 +108,7 @@ class TimelineViewModel: ObservableObject {
                 comments: [
                     Comment(
                         userName: "高橋さん",
-                        userAvatar: "👵",
+                        userAvatar: UIImage(systemName: "person.fill"),
                         text: "きれいな桜ですね！",
                         timestamp: calendar.date(byAdding: .hour, value: -3, to: now)!
                     )
@@ -115,7 +116,7 @@ class TimelineViewModel: ObservableObject {
             ),
             Post(
                 userName: "鈴木さん",
-                userAvatar: "👴",
+                userAvatar: UIImage(systemName: "person.fill"),
                 content: "スーパーで美味しそうなお魚が安く売っていました。今夜は煮付けにします。",
                 timestamp: calendar.date(byAdding: .hour, value: -6, to: now)!,
                 distance: "720m",

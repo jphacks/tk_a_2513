@@ -18,9 +18,14 @@ struct PostCardView: View {
             VStack(spacing: 0) {
                 // ユーザー情報
                 HStack {
-                    Text(post.userAvatar)
-                        .font(.system(size: 50))
-                    
+                    if let avatarImage = post.userAvatar {
+                        Image(uiImage: avatarImage)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 50, height: 50)
+                            .foregroundColor(.white)
+                    }
+
                     VStack(alignment: .leading, spacing: 4) {
                         Text(post.userName)
                             .font(.system(size: 30, weight: .bold))

@@ -1,10 +1,11 @@
 import Foundation
+import UIKit
 
 struct Post {
     let id: UUID
     let userId: UUID
     let userName: String
-    let userAvatar: String
+    let userAvatar: UIImage?
     var content: String
     var image: String?
     let timestamp: Date
@@ -12,12 +13,12 @@ struct Post {
     var reactions: Reactions
     var userReaction: ReactionType?
     var comments: [Comment]
-    
+
     init(
         id: UUID = UUID(),
         userId: UUID = UUID(),
         userName: String,
-        userAvatar: String,
+        userAvatar: UIImage? = nil,
         content: String,
         image: String? = nil,
         timestamp: Date = Date(),
@@ -29,7 +30,7 @@ struct Post {
         self.id = id
         self.userId = userId
         self.userName = userName
-        self.userAvatar = userAvatar
+        self.userAvatar = userAvatar ?? UIImage(systemName: "person.fill")
         self.content = content
         self.image = image
         self.timestamp = timestamp

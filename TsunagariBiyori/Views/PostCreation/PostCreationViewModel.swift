@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import UIKit
 
 enum PostCreationStep {
     case caption
@@ -77,7 +78,7 @@ class PostCreationViewModel: ObservableObject {
     func createPost() -> Post {
         Post(
             userName: "あなた",
-            userAvatar: "👤",
+            userAvatar: UIImage(systemName: "person.fill"),
             content: caption,
             image: selectedEmoji.isEmpty ? nil : selectedEmoji,
             distance: "0m"
