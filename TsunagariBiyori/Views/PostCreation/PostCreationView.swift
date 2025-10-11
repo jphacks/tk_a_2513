@@ -18,18 +18,23 @@ struct PostCreationView: View {
                 stepIndicator
                 
                 // コンテンツ
-                ScrollView {
-                    VStack(spacing: 24) {
-                        switch viewModel.currentStep {
-                        case .caption:
-                            CaptionStepView(viewModel: viewModel)
-                        case .photo:
+                // コンテンツ
+                Group {
+                    switch viewModel.currentStep {
+                    case .caption:
+                        CaptionStepView(viewModel: viewModel)
+                            .padding(24)
+                            .frame(maxHeight: .infinity, alignment: .top) // ← スクロールさせない
+
+                    case .photo:
                             PhotoStepView(viewModel: viewModel)
-                        case .confirm:
-                            ConfirmStepView(viewModel: viewModel)
-                        }
+                                .padding(24)
+
+                    case .confirm:
+                        ConfirmStepView(viewModel: viewModel)
+                            .padding(24)
+                            .frame(maxHeight: .infinity, alignment: .top)
                     }
-                    .padding(24)
                 }
                 
                 // 次へボタン
