@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgis/postgis:18-3.6
+    platform: linux/amd64
+    container_name: tunagariDB
+    restart: always
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+        - tunagari_db_data:/var/lib/postgresql/data
+    ports:
+        - ${DB_PORT}:${DB_PORT}
+    networks:
+        - tunagari-network
+
+  api:
+    container_name: tunagariAPI
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    ports:
+        - ${SERVER_PORT}:${SERVER_PORT}
+    environment:
+        - SERVER_PORT=${SERVER_PORT}
+        - DB_HOST=${DB_HOST}
+        - DB_PORT=${DB_PORT}
+        - DB_USER=${DB_USER}
+        - DB_PASSWORD=${DB_PASSWORD}
+        - DB_NAME=${DB_NAME}
+        - JWT_SECRET_KEY=${JWT_SECRET_KEY}
+        - GIN_MODE=${GIN_MODE}
+    depends_on:
+      - db
+    networks:
+        - tunagari-network
+
+volumes:
+    tunagari_db_data:
+
+networks:
+    tunagari-network:
+      driver: bridge

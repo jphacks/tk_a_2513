@@ -1,0 +1,45 @@
+name: Deploy to Oracle Cloud
+
+# on:
+#   push:
+#     branches:
+#       - main
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Build Docker image
+        run: docker build -t tunagari-backend:latest ./backend
+
+      - name: Save Docker image as tar
+        run: docker save tunagari-backend:latest -o tunagari-backend.tar
+
+      - name: Set up SSH
+        uses: webfactory/ssh-agent@v0.9.1
+        with:
+          ssh-private-key: ${{ secrets.SSH_KEY }}
+
+      - name: Copy Docker tar to OCI
+        run: scp -o StrictHostKeyChecking=no tunagari-backend.tar ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/home/${{ secrets.USERNAME }}/projects/tunagari/
+
+      - name: Deploy Docker Compose on OCI
+        run: |
+          ssh -o StrictHostKeyChecking=no ${{ secrets.USERNAME }}@${{ secrets.HOST }} << 'EOF'
+          
+            echo "Loading Docker image..."
+            cd ~/projects/tunagari
+            docker load -i tunagari-backend.tar
+
+            echo "Starting Docker Compose..."
+            cd ~/projects/tunagari/src
+            docker compose down --remove-orphans || true
+
+            docker compose up -d
+          EOF
