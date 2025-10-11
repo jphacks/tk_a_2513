@@ -4,7 +4,7 @@ import SwiftUI
 struct TsunagariBiyoriApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            TimelineView()
         }
     }
 }

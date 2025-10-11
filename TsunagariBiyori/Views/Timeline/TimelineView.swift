@@ -1,7 +1,68 @@
 import SwiftUI
 
 struct TimelineView: View {
+    @StateObject private var viewModel = TimelineViewModel()
+    @State private var showPostCreation = false
+    @State private var selectedPost: Post?
+    @State private var showComments = false
+    
     var body: some View {
-        Text("Hello, World!")
+        ZStack {
+            Color.black.ignoresSafeArea()
+            
+            ScrollView {
+                LazyVStack(spacing: 0) {
+                    ForEach(viewModel.posts, id: \.id) { post in
+                        PostCardView(
+                            post: post,
+                            onReaction: { type in
+                                viewModel.toggleReaction(type, for: post)
+                            },
+                            onCommentTap: {
+                                selectedPost = post
+                                showComments = true
+                            }
+                        )
+                        .frame(height: UIScreen.main.bounds.height)
+                    }
+                }
+            }
+            .scrollIndicators(.hidden)
+            
+            // 投稿ボタン
+            VStack {
+                Spacer()
+                HStack {
+                    Spacer()
+                    Button(action: { showPostCreation = true }) {
+                        ZStack {
+                            LinearGradient(
+                                colors: [.pink, .purple],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                            .frame(width: 80, height: 80)
+                            .clipShape(Circle())
+                            .shadow(color: .black.opacity(0.3), radius: 10, x: 0, y: 5)
+                            
+                            Text("+")
+                                .font(.system(size: 50, weight: .light))
+                                .foregroundColor(.white)
+                                .offset(y: -2)
+                        }
+                    }
+                    .padding(.trailing, 32)
+                    .padding(.bottom, 100)
+                }
+            }
+        }
+        .fullScreenCover(isPresented: $showPostCreation) {
+            PostCreationView(timelineViewModel: viewModel)
+        }
+        .fullScreenCover(isPresented: $showComments) {
+            if let post = selectedPost {
+                CommentView(post: post, timelineViewModel: viewModel)
+            }
+        }
     }
 }
