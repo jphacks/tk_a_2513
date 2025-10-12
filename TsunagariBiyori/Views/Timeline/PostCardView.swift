@@ -113,30 +113,6 @@ struct PostCardView: View {
                 }
                 
                 ReactionButton(
-                    icon: "sparkles",
-                    count: post.reactions.clap,
-                    isActive: post.userReaction == .clap,
-                    activeColor: .yellow
-                ) {
-                    if post.userReaction != .clap {
-                        SoundPlayer.playSound(named: "sparkSound")
-                    }
-                    onReaction(.clap)
-                }
-                
-                ReactionButton(
-                    icon: "leaf.fill",
-                    count: post.reactions.flower,
-                    isActive: post.userReaction == .flower,
-                    activeColor: .pink
-                ) {
-                    if post.userReaction != .flower{
-                        SoundPlayer.playSound(named: "amazedSound")
-                    }
-                    onReaction(.flower)
-                }
-                
-                ReactionButton(
                     icon: "message.fill",
                     count: post.comments.count,
                     isActive: false,
@@ -164,7 +140,6 @@ struct PostCardView: View {
                         Text("xxx")
                             .font(.caption2)
                             .foregroundStyle(.white)
-
                     }
                     .offset(x: -CGFloat(index * 20))
                     .offset(y: yOffsets[index])
@@ -187,11 +162,4 @@ struct PostCardView: View {
             }
         }
     }
-}
-
-#Preview {
-   PostCardView(post: Post(userName: "ショーン", userAvatar: "", content: "test", distance: "100")) { ReactionType in
-    } onCommentTap: {
-    }
-    .background(Color.black)
 }
