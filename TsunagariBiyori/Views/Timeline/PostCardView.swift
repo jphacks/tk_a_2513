@@ -10,10 +10,9 @@ struct PostCardView: View {
     var body: some View {
         ZStack {
             // MARK: - 背景エフェクト（画像 or 絵文字）
-            if let data = post.imageData,
-               let uiImage = UIImage(data: data) {
+            if let data = post.imageData {
                 // 写真背景（ぼかし＋薄く）
-                Image(uiImage: uiImage)
+                Image(uiImage: data)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 200, height: 400)
@@ -28,7 +27,7 @@ struct PostCardView: View {
                     if let avatarImage = post.userAvatar {
                         Image(uiImage: avatarImage)
                             .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .aspectRatio(contentMode: .fill)
                             .frame(width: 50, height: 50)
                             .clipShape(Circle())
                             .foregroundColor(.white)
@@ -54,10 +53,9 @@ struct PostCardView: View {
                 
                 // コンテンツ
                 VStack(spacing: 20) {
-                    if let data = post.imageData,
-                       let uiImage = UIImage(data: data) {
+                    if let data = post.imageData {
                         // 投稿画像を中央に表示
-                        Image(uiImage: uiImage)
+                        Image(uiImage: data)
                             .resizable()
                             .scaledToFit()
                             .frame(maxWidth: .infinity)
