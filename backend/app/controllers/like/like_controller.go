@@ -95,3 +95,37 @@ func (lc *LikeController) GetLikedPosts(c *gin.Context) {
 		"data":    response,
 	})
 }
+
+func (lc *LikeController) GetLikeState(c *gin.Context) {
+	userID := c.Query("user_id")
+	postIDStr := c.Query("post_id")
+
+	if userID == "" || postIDStr == "" {
+		c.JSON(errors.NewBadRequest("user_idとpost_idパラメータが必要です", nil).Code, gin.H{
+			"error": "user_idとpost_idパラメータが必要です",
+		})
+		return
+	}
+
+	postID, err := strconv.Atoi(postIDStr)
+	if err != nil {
+		c.JSON(errors.NewBadRequest("post_idパラメータが無効です", err).Code, gin.H{
+			"error": "post_idパラメータが無効です",
+		})
+		return
+	}
+
+	response, err := lc.likeService.GetLikeState(userID, uint(postID))
+
+	if err != nil {
+		c.JSON(errors.NewBadRequest("いいね状態の取得に失敗しました", err).Code, gin.H{
+			"error": "いいね状態の取得に失敗しました",
+		})
+		return
+	}
+
+	c.JSON(200, gin.H{
+		"message": "いいね状態を取得しました",
+		"data":    response,
+	})
+}
