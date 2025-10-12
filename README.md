@@ -2,7 +2,7 @@
 
 <img width="4096" height="2956" alt="F792033A-7B7E-4D0E-A044-66478770F5A4" src="https://github.com/user-attachments/assets/7f30a2d2-28c0-4fc5-b445-8d0e7255bc30" />
 
-
+[SLIDE](https://www.canva.com/design/DAG1dUu1MQg/a2SDNbVARr_urfGXu8KuTg/edit)
 
 ## 製品概要
 
