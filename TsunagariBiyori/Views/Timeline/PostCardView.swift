@@ -140,7 +140,6 @@ struct PostCardView: View {
                         Text("xxx")
                             .font(.caption2)
                             .foregroundStyle(.white)
-                        
                     }
                     .offset(x: -CGFloat(index * 20))
                     .offset(y: yOffsets[index])
