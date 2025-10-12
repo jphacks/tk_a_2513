@@ -93,6 +93,23 @@ func (ls *LikeService) ToggleLike(input LikePostInput) (*LikeResponse, error) {
 	}, nil
 }
 
+func (ls *LikeService) GetLikeState(userID string, postID uint) (bool, error) {
+	var existingLike like.Like
+	err := database.DB.Where("user_id = ? AND post_id = ?", userID, postID).First(&existingLike).Error
+
+	if err != nil {
+		if err == gorm.ErrRecordNotFound {
+			// いいねが存在しない場合
+			return false, nil
+		}
+		// その他のエラー
+		return false, errors.NewBadRequest("いいね状態の取得に失敗しました", err)
+	}
+
+	// いいねが存在する場合
+	return true, nil
+}
+
 type GetLikedPostsInput struct {
 	UserID string `form:"user_id" binding:"required"`
 	Page   int    `form:"page"`

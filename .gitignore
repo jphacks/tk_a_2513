@@ -25,3 +25,4 @@ Pods/*
 .DS_Store
 
 .env
+tunagari-backend-image.tar

@@ -14,5 +14,6 @@ func SetupLikeRoutes(r *gin.Engine, cfg *config.Config) {
 	{
 		likeGroup.POST("/toggle", likeController.ToggleLike)
 		likeGroup.GET("/posts", likeController.GetLikedPosts)
+		likeGroup.GET("/state", likeController.GetLikeState)
 	}
 }
