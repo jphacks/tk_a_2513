@@ -21,12 +21,6 @@ struct PostCardView: View {
                     .opacity(0.25)
                     .ignoresSafeArea()
 //                    .padding(.horizontal, 20)
-            } else if let emoji = post.emoji {
-                // 絵文字背景
-                Text(emoji)
-                    .font(.system(size: 300))
-                    .blur(radius: 100)
-                    .opacity(0.2)
             }
             
             VStack(spacing: 0) {
@@ -37,35 +31,38 @@ struct PostCardView: View {
                             .resizable()
                             .aspectRatio(contentMode: .fit)
                             .frame(width: 50, height: 50)
+                            .clipShape(Circle())
                             .foregroundColor(.white)
                     }
 
                     VStack(alignment: .leading, spacing: 4) {
                         Text(post.userName)
-                            .font(.system(size: 30, weight: .bold))
-                            .foregroundColor(.white)
-                            .shadow(radius: 5)
+                            .font(.honoka(size: 40))
+                            .foregroundColor(Color.brown)
+                            //.shadow(radius: 5)
                         
                         HStack(spacing: 12) {
                             Image(systemName: "mappin.circle.fill")
-                                .font(.system(size: 20))
+                                .font(.honoka(size: 20))
                             Text(post.distance)
-                                .font(.system(size: 20))
+                                .font(.honoka(size: 20))
+                                .foregroundColor(Color.brown)
                             Text(post.relativeTime)
-                                .font(.system(size: 20))
+                                .font(.honoka(size: 20))
+                                .foregroundColor(Color.brown)
                         }
-                        .foregroundColor(.white)
-                        .shadow(radius: 5)
+                        //.foregroundColor(.white)
+                       // .shadow(radius: 5)
                     }
                     Spacer()
                 }
                 .padding(.horizontal, 24)
-                .padding(.top, 60)
+                .padding(.top, 80)
                 
                 Spacer()
                 
                 // コンテンツ
-                VStack(spacing: 24) {
+                VStack(spacing: 20) {
                     if let data = post.imageData,
                        let uiImage = UIImage(data: data) {
                         // 投稿画像を中央に表示
@@ -76,23 +73,22 @@ struct PostCardView: View {
                             .cornerRadius(20)
                             .shadow(radius: 10)
                             .padding(.horizontal, 40)
-                    } else if let emoji = post.emoji {
-                        // 絵文字投稿
-                        Text(emoji)
-                            .font(.system(size: 150))
                     }
                     
                     if !post.content.isEmpty {
                         Text(post.content)
-                            .font(.system(size: 28, weight: .medium))
-                            .foregroundColor(.white)
+                            .font(.honoka(size: 32))
+                            .foregroundColor(Color.brown)
                             .multilineTextAlignment(.center)
                             .lineSpacing(8)
-                            .shadow(radius: 5)
                             .padding(.horizontal, 24)
                     }
                 }
+                .padding(.bottom, 45)
+                .padding(.top, 10)
+                .padding(.horizontal, 20)
                 
+                Spacer()
                 Spacer()
             }
             
@@ -103,6 +99,7 @@ struct PostCardView: View {
                 ReactionButton(
                     icon: "heart.fill",
                     count: post.reactions.like,
+                    text: "いいね",
                     isActive: post.userReaction == .like,
                     activeColor: .red
                 ) {
@@ -115,6 +112,7 @@ struct PostCardView: View {
                 ReactionButton(
                     icon: "message.fill",
                     count: post.comments.count,
+                    text: "はなす",
                     isActive: false,
                     activeColor: .blue
                 ) {
@@ -131,10 +129,10 @@ struct PostCardView: View {
                         ZStack {
                             Circle()
                                 .fill(.black.opacity(0.5))
-                                .frame(width: 60, height: 60)
+                                .frame(width: 70, height: 70)
                             Circle()
                                 .fill(.white)
-                                .frame(width: 50, height: 50)
+                                .frame(width: 60, height: 60)
                         }
                         .shadow(radius: 1.0)
                         Text("xxx")
