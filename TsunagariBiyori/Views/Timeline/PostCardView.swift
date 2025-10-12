@@ -32,18 +32,10 @@ struct PostCardView: View {
                             .clipShape(Circle())
                             .foregroundColor(.white)
                     }
+                    Text(post.userName)
+                        .font(.honoka(size: 40))
+                        .foregroundColor(Color.brown)
                     
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(post.userName)
-                            .font(.honoka(size: 40))
-                            .foregroundColor(Color.brown)
-                            //.shadow(radius: 5)
-                        
-                        HStack(spacing: 12) {
-                            Image(systemName: "mappin.circle.fill")
-                                .font(.system(size: 20))
-                        }
-                    }
                     Spacer()
                 }
                 .padding(.horizontal, 24)
