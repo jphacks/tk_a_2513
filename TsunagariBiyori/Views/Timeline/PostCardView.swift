@@ -9,9 +9,21 @@ struct PostCardView: View {
     
     var body: some View {
         ZStack {
-            // 背景エフェクト
-            if let image = post.image {
-                Text(image)
+            // MARK: - 背景エフェクト（画像 or 絵文字）
+            if let data = post.imageData,
+               let uiImage = UIImage(data: data) {
+                // 写真背景（ぼかし＋薄く）
+                Image(uiImage: uiImage)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 200, height: 400)
+                    .blur(radius: 80)
+                    .opacity(0.25)
+                    .ignoresSafeArea()
+//                    .padding(.horizontal, 20)
+            } else if let emoji = post.emoji {
+                // 絵文字背景
+                Text(emoji)
                     .font(.system(size: 300))
                     .blur(radius: 100)
                     .opacity(0.2)
@@ -20,9 +32,14 @@ struct PostCardView: View {
             VStack(spacing: 0) {
                 // ユーザー情報
                 HStack {
-                    Text(post.userAvatar)
-                        .font(.system(size: 50))
-                    
+                    if let avatarImage = post.userAvatar {
+                        Image(uiImage: avatarImage)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 50, height: 50)
+                            .foregroundColor(.white)
+                    }
+
                     VStack(alignment: .leading, spacing: 4) {
                         Text(post.userName)
                             .font(.system(size: 30, weight: .bold))
@@ -49,8 +66,19 @@ struct PostCardView: View {
                 
                 // コンテンツ
                 VStack(spacing: 24) {
-                    if let image = post.image {
-                        Text(image)
+                    if let data = post.imageData,
+                       let uiImage = UIImage(data: data) {
+                        // 投稿画像を中央に表示
+                        Image(uiImage: uiImage)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(maxWidth: .infinity)
+                            .cornerRadius(20)
+                            .shadow(radius: 10)
+                            .padding(.horizontal, 40)
+                    } else if let emoji = post.emoji {
+                        // 絵文字投稿
+                        Text(emoji)
                             .font(.system(size: 150))
                     }
                     
@@ -118,7 +146,7 @@ struct PostCardView: View {
                 }
             }
             .padding(.trailing, 16)
-            .padding(.bottom, 120)
+            .padding(.bottom, 140)
             .frame(maxWidth: .infinity, alignment: .trailing)
             
             HStack {
@@ -162,9 +190,8 @@ struct PostCardView: View {
 }
 
 #Preview {
-    PostCardView(post: Post(userName: "ショーン", userAvatar: "", content: "test", distance: "100")) { ReactionType in
+   PostCardView(post: Post(userName: "ショーン", userAvatar: "", content: "test", distance: "100")) { ReactionType in
     } onCommentTap: {
     }
-        .background(Color.black)
-    
+    .background(Color.black)
 }

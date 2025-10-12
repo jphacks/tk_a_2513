@@ -4,7 +4,8 @@ import SwiftUI
 struct TsunagariBiyoriApp: App {
     var body: some Scene {
         WindowGroup {
-            TimelineView()
+            ContentView()
+                .environment(\.font, .custom("honoka-maru-gothic", size: 16))
         }
     }
 }
