@@ -11,7 +11,9 @@ class LikeRepository: LikeRepositoryProtocol {
     
     func toggleLike(post_id: Int, user_id: String) async throws -> LikeToggleResponse {
         let env = try! LoadEnv()
-        let rawURL: String = env.value("TUNAGARI_API_URL")!
+        var rawURL: String = env.value("TUNAGARI_API_URL")!
+        
+        rawURL += "/likes/toggle"
         
         guard let url = URL(string: rawURL) else { throw LikeRepositoryError.invalidURL }
         
@@ -64,7 +66,9 @@ class LikeRepository: LikeRepositoryProtocol {
     
     func fetchStatus(post_id: Int, user_id: String) async throws -> LikeStateResponse {
         let env = try! LoadEnv()
-        let rawURL: String = env.value("TUNAGARI_API_URL")!
+        var rawURL: String = env.value("TUNAGARI_API_URL")!
+        
+        rawURL += "/likes/state"
         
         // URLにクエリパラメータを追加
         var urlComponents = URLComponents(string: rawURL)
@@ -72,6 +76,7 @@ class LikeRepository: LikeRepositoryProtocol {
             URLQueryItem(name: "post_id", value: String(post_id)),
             URLQueryItem(name: "user_id", value: String(user_id)),
         ]
+        
         
         guard let url = urlComponents?.url else { throw LikeRepositoryError.invalidURL }
         
