@@ -15,9 +15,7 @@ class PostCreationViewModel: ObservableObject {
     @Published var selectedEmoji: String = ""
     @Published var isValid = false
     @Published var selectedImage: UIImage? = nil   // ← ここに写真を保持
-    
-//    let emojis = ["🌸", "🌻", "🌺", "🍀", "🌈", "☀️", "⭐️", "🎉", "🎊", "🎁", "☕️", "🍰", "🍜", "🐕", "🐈", "🦋"]
-    
+        
     private var cancellables = Set<AnyCancellable>()
     
     init() {
