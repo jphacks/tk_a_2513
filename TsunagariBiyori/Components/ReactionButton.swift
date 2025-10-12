@@ -3,7 +3,6 @@ import SwiftUI
 struct ReactionButton: View {
     let icon: String
     let count: Int
-    let isActive: Bool
     let activeColor: Color
     let action: () -> Void
     
@@ -12,7 +11,7 @@ struct ReactionButton: View {
             VStack(spacing: 8) {
                 ZStack {
                     Circle()
-                        .fill(isActive ? activeColor : Color.gray.opacity(0.7))
+                        .fill(activeColor)
                         .frame(width: 64, height: 64)
                     
                     Image(systemName: icon)

@@ -20,13 +20,6 @@ struct PostCardView: View {
                     .blur(radius: 80)
                     .opacity(0.25)
                     .ignoresSafeArea()
-//                    .padding(.horizontal, 20)
-            } else if let emoji = post.emoji {
-                // 絵文字背景
-                Text(emoji)
-                    .font(.system(size: 300))
-                    .blur(radius: 100)
-                    .opacity(0.2)
             }
             
             VStack(spacing: 0) {
@@ -39,7 +32,7 @@ struct PostCardView: View {
                             .frame(width: 50, height: 50)
                             .foregroundColor(.white)
                     }
-
+                    
                     VStack(alignment: .leading, spacing: 4) {
                         Text(post.userName)
                             .font(.system(size: 30, weight: .bold))
@@ -48,10 +41,6 @@ struct PostCardView: View {
                         
                         HStack(spacing: 12) {
                             Image(systemName: "mappin.circle.fill")
-                                .font(.system(size: 20))
-                            Text(post.distance)
-                                .font(.system(size: 20))
-                            Text(post.relativeTime)
                                 .font(.system(size: 20))
                         }
                         .foregroundColor(.white)
@@ -76,10 +65,6 @@ struct PostCardView: View {
                             .cornerRadius(20)
                             .shadow(radius: 10)
                             .padding(.horizontal, 40)
-                    } else if let emoji = post.emoji {
-                        // 絵文字投稿
-                        Text(emoji)
-                            .font(.system(size: 150))
                     }
                     
                     if !post.content.isEmpty {
@@ -102,44 +87,16 @@ struct PostCardView: View {
                 
                 ReactionButton(
                     icon: "heart.fill",
-                    count: post.reactions.like,
-                    isActive: post.userReaction == .like,
+                    count: post.likeCount,
                     activeColor: .red
                 ) {
-                    if post.userReaction != .like {
-                        SoundPlayer.playSound(named: "likeSound")
-                    }
+                    SoundPlayer.playSound(named: "likeSound")
                     onReaction(.like)
                 }
                 
                 ReactionButton(
-                    icon: "sparkles",
-                    count: post.reactions.clap,
-                    isActive: post.userReaction == .clap,
-                    activeColor: .yellow
-                ) {
-                    if post.userReaction != .clap {
-                        SoundPlayer.playSound(named: "sparkSound")
-                    }
-                    onReaction(.clap)
-                }
-                
-                ReactionButton(
-                    icon: "leaf.fill",
-                    count: post.reactions.flower,
-                    isActive: post.userReaction == .flower,
-                    activeColor: .pink
-                ) {
-                    if post.userReaction != .flower{
-                        SoundPlayer.playSound(named: "amazedSound")
-                    }
-                    onReaction(.flower)
-                }
-                
-                ReactionButton(
                     icon: "message.fill",
-                    count: post.comments.count,
-                    isActive: false,
+                    count: post.commentCount,
                     activeColor: .blue
                 ) {
                     onCommentTap()
@@ -187,11 +144,4 @@ struct PostCardView: View {
             }
         }
     }
-}
-
-#Preview {
-   PostCardView(post: Post(userName: "ショーン", userAvatar: "", content: "test", distance: "100")) { ReactionType in
-    } onCommentTap: {
-    }
-    .background(Color.black)
 }

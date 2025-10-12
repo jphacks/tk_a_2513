@@ -64,7 +64,7 @@ class LoginViewModel: NSObject, ObservableObject {
     }
     
     func resisterUser() async {
-        let repository = UserRepository()
+        let repository = UserRepository.shared
         guard let latitude, let longitude else { return }
         do {
             let response = try await repository.createUser(

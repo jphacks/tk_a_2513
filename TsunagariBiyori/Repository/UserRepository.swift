@@ -3,6 +3,7 @@ import UIKit
 
 class UserRepository {
     private let apiURL: String
+    static let shared = UserRepository()
 
     enum UserRepositoryError: Error {
         case invalidURL
@@ -15,7 +16,8 @@ class UserRepository {
     init() {
         // .envファイルからURLを読み込む（実際の実装では環境変数やConfig管理を使用）
         let env = try! LoadEnv()
-        let rawURL = env.value("REGISTER_API_URL") ?? "https://example.com/api/regist"
+        let baseURL = env.value("TUNAGARI_API_URL") ?? "https://example.com/api/"
+        let rawURL = baseURL + "/auth/"
 
         // 不可視制御文字や空白文字を削除
         self.apiURL = rawURL
@@ -40,7 +42,7 @@ class UserRepository {
         avatar: UIImage? = nil
     ) async throws -> CreateUserResponse {
         // URLの不可視文字を再度チェック
-        let cleanedURL = apiURL
+        let cleanedURL = apiURL + "register"
             .trimmingCharacters(in: .whitespacesAndNewlines)
             .components(separatedBy: .controlCharacters).joined()
 
@@ -93,6 +95,69 @@ class UserRepository {
         let decoder = JSONDecoder()
         do {
             let apiResponse = try decoder.decode(CreateUserResponse.self, from: data)
+            print("✅ Successfully decoded response")
+            return apiResponse
+        } catch {
+            print("❌ Decoding Error: \(error)")
+            if let responseString = String(data: data, encoding: .utf8) {
+                print("❌ Failed to decode JSON from: \(responseString)")
+            }
+            throw UserRepositoryError.decodingError("Failed to decode response: \(error.localizedDescription)")
+        }
+    }
+    
+    func fetchUser(userId: String) async throws -> FetchUserResponse {
+        // URLの不可視文字を再度チェック
+        let cleanedURL = apiURL + "login"
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .components(separatedBy: .controlCharacters).joined()
+
+        guard let url = URL(string: cleanedURL) else {
+            throw UserRepositoryError.invalidURL
+        }
+
+        print("✅ Valid URL created: \(url)")
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        
+        // リクエストボディを作成
+        let requestBody = FetchUserRequest(
+            uid: userId
+        )
+
+        do {
+            request.httpBody = try JSONEncoder().encode(requestBody)
+        } catch {
+            print("❌ Encoding Error: \(error)")
+            throw UserRepositoryError.decodingError("Failed to encode request: \(error.localizedDescription)")
+        }
+
+        // APIリクエストを実行
+        let (data, response): (Data, URLResponse)
+        do {
+            (data, response) = try await URLSession.shared.data(for: request)
+        } catch {
+            print("❌ Network Error: \(error)")
+            throw UserRepositoryError.networkError(error)
+        }
+
+        guard let httpResponse = response as? HTTPURLResponse else {
+            print("❌ Invalid Response Type")
+            throw UserRepositoryError.invalidResponse
+        }
+
+        guard httpResponse.statusCode == 200 || httpResponse.statusCode == 201 else {
+            let errorMessage = String(data: data, encoding: .utf8) ?? "Unknown error"
+            print("❌ Server Error (\(httpResponse.statusCode)): \(errorMessage)")
+            throw UserRepositoryError.serverError("Status: \(httpResponse.statusCode), Message: \(errorMessage)")
+        }
+
+        // レスポンスをデコード
+        let decoder = JSONDecoder()
+        do {
+            let apiResponse = try decoder.decode(FetchUserResponse.self, from: data)
             print("✅ Successfully decoded response")
             return apiResponse
         } catch {

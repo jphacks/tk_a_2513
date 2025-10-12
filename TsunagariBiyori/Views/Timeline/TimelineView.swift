@@ -16,7 +16,7 @@ struct TimelineView: View {
                         PostCardView(
                             post: post,
                             onReaction: { type in
-                                viewModel.toggleReaction(type, for: post)
+                                viewModel.toggleReaction(for: post)
                             },
                             onCommentTap: {
                                 DispatchQueue.main.async {
