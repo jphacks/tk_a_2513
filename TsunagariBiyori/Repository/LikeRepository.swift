@@ -1,26 +1,17 @@
-//
-//  LikeRepository.swift
-//  TsunagariBiyori
-//
-//  Created by 大場史温 on 2025/10/12.
-//
-
 import Foundation
 
-
 protocol LikeRepositoryProtocol {
-    func toggleLike(post_id: Int, user_id: String) async throws -> LikePOSTResponse
+    func toggleLike(post_id: Int, user_id: String) async throws -> LikeToggleResponse
 
-    func fetchStatus(post_id: Int, user_id: String) async throws ->
+    func fetchStatus(post_id: Int, user_id: String) async throws -> LikeStateResponse
 }
-
 
 class LikeRepository: LikeRepositoryProtocol {
     static let shared = LikeRepository()
     
-    func toggleLike(post_id: Int, user_id: String) async throws -> LikePOSTResponse {
+    func toggleLike(post_id: Int, user_id: String) async throws -> LikeToggleResponse {
         let env = try! LoadEnv()
-        let rawURL: String = env.value("REGISTER_API_URL")!
+        let rawURL: String = env.value("TUNAGARI_API_URL")!
         
         guard let url = URL(string: rawURL) else { throw LikeRepositoryError.invalidURL }
         
@@ -36,7 +27,6 @@ class LikeRepository: LikeRepositoryProtocol {
         let requestBody = LikePOSTBody(
             user_id: userId,
             post_id: post_id,
-            content: content
         )
         
         do {
@@ -65,14 +55,14 @@ class LikeRepository: LikeRepositoryProtocol {
         // レスポンスをデコード
         let decoder = JSONDecoder()
         do {
-            let apiResponse = try decoder.decode(LikePOSTResponse.self, from: data)
+            let apiResponse = try decoder.decode(LikeToggleResponse.self, from: data)
             return apiResponse
         } catch {
             throw LikeRepositoryError.decodingError("Failed to decode response: \(error.localizedDescription)" as! Error)
         }
     }
-
-    func getComment(post_id: Int, page: Int, limit: Int) async throws -> CommentGETResponse {
+    
+    func fetchStatus(post_id: Int, user_id: String) async throws -> LikeStateResponse {
         let env = try! LoadEnv()
         let rawURL: String = env.value("TUNAGARI_API_URL")!
         
@@ -80,8 +70,7 @@ class LikeRepository: LikeRepositoryProtocol {
         var urlComponents = URLComponents(string: rawURL)
         urlComponents?.queryItems = [
             URLQueryItem(name: "post_id", value: String(post_id)),
-            URLQueryItem(name: "page", value: String(page)),
-            URLQueryItem(name: "limit", value: String(limit))
+            URLQueryItem(name: "user_id", value: String(user_id)),
         ]
         
         guard let url = urlComponents?.url else { throw LikeRepositoryError.invalidURL }
@@ -110,7 +99,7 @@ class LikeRepository: LikeRepositoryProtocol {
         // レスポンスをデコード
         let decoder = JSONDecoder()
         do {
-            let apiResponse = try decoder.decode(LikeGETResponse.self, from: data)
+            let apiResponse = try decoder.decode(LikeStateResponse.self, from: data)
             return apiResponse
         } catch {
             throw LikeRepositoryError.decodingError("Failed to decode response: \(error.localizedDescription)" as! Error)
@@ -118,14 +107,13 @@ class LikeRepository: LikeRepositoryProtocol {
     }
 }
 
-// コメント投稿のボティ
+// いいねのボティ
 struct LikePOSTBody: Codable {
     var user_id: String
     var post_id: Int
-    var content: String
 }
 
-// 投稿した時のレスポンス
+// いいねした時のレスポンス
 struct LikePOSTResponse: Codable {
     var data: data
     var message: String
@@ -138,7 +126,7 @@ struct LikePOSTResponse: Codable {
     }
 }
 
-// コメント取得のレスポンス
+// いいね取得のレスポンス
 struct LikeGETResponse: Codable {
     var data: data
     var message: String
@@ -168,3 +156,28 @@ enum LikeRepositoryError: Error {
     case serverError(String)
     case decodingError(Error)
 }
+
+// Liketoggle
+struct LikeToggleBody: Codable {
+    var user_id: String
+    var post_id: Int
+}
+
+// Likeresu
+struct LikeToggleResponse: Codable {
+    var data: data
+    var message: String
+    
+    struct data: Codable {
+        var message: String
+        var liked: Bool
+        var count: Int
+    }
+}
+
+
+struct LikeStateResponse: Codable {
+    var data: Bool
+    var message: String
+}
+
