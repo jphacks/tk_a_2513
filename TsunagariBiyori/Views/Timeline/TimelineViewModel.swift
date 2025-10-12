@@ -66,7 +66,7 @@ class TimelineViewModel: ObservableObject {
             let response = try await repository.fetchPosts(userId: currentUser().id, page: page, limit: limit)
             for data in response.data.posts {
                 let userData = try await userRepository.fetchUser(userId: data.user_id)
-                let data = Post(id: data.id, userId: data.user_id, userName: userData.user.name, content: data.content, imageData: data.image_url.convertBase64ToImage(), likeCount: data.like, commentCount: data.comment)
+                let data = Post(id: data.id, userId: data.user_id, userName: userData.user.name, userAvatar: userData.user.profileUrl.convertBase64ToImage(), content: data.content, imageData: data.image_url.convertBase64ToImage(), likeCount: data.like, commentCount: data.comment)
                 posts.append(data)
             }
         } catch {

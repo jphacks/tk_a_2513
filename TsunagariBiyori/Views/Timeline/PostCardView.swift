@@ -27,7 +27,7 @@ struct PostCardView: View {
                     if let avatarImage = post.userAvatar {
                         Image(uiImage: avatarImage)
                             .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .aspectRatio(contentMode: .fill)
                             .frame(width: 50, height: 50)
                             .clipShape(Circle())
                             .foregroundColor(.white)
