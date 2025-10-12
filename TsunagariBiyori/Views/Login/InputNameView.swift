@@ -15,19 +15,17 @@ struct InputNameView: View {
             VStack(spacing: 40) {
                 // タイトル
                 VStack(spacing: 8) {
-                    Text("お名前を")
-                        .font(.system(size: 28, weight: .bold))
+                    Text("お名前を\n入力してください")
+                        .font(.honoka(size: 48))
                         .foregroundColor(Color(red: 0.38, green: 0.20, blue: 0.12))
-                    Text("入力してください")
-                        .font(.system(size: 24, weight: .medium))
-                        .foregroundColor(Color(red: 0.38, green: 0.20, blue: 0.12))
+                        .multilineTextAlignment(.center)
                 }
 
                 VStack(spacing: 8) {
                     // 入力欄
                     TextField("例）ほのちゃん", text: $viewModel.userName)
                         .multilineTextAlignment(.center)
-                        .font(.system(size: 20))
+                        .font(.honoka(size: 24))
                         .padding(.vertical, 15)
                         .frame(maxWidth: 300)
                         .background(
@@ -42,7 +40,7 @@ struct InputNameView: View {
 
                     // 注意書き（本名NG）
                     Text("※ プライバシーのため\n本名は入力しないでください")
-                        .font(.system(size: 20))
+                        .font(.honoka(size: 24))
                         .foregroundColor(.gray)
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: 300)
@@ -53,13 +51,13 @@ struct InputNameView: View {
                     viewModel.nextPage()
                 }) {
                     Text("次へ")
-                        .font(.system(size: 22, weight: .bold))
+                        .font(.honoka(size: 36))
                         .frame(maxWidth: 300)
                         .padding(.vertical, 14)
                         .foregroundColor(.white)
                         .background(
                             RoundedRectangle(cornerRadius: 10)
-                                .fill(mainRed)
+                                .fill(Color.accent)
                         )
                 }
                 .disabled(!viewModel.isValidNext)
