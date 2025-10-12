@@ -94,19 +94,10 @@ class PostCreationViewModel: ObservableObject {
     }
     
     func createPost() async {
-        let data = selectedImage?.jpegData(compressionQuality: 0.85)
-//        return Post(
-//            userName: "あなた",
-//            userAvatar: UIImage(systemName: "person.fill"),
-//            content: caption,
-//            emoji: selectedEmoji.isEmpty ? nil : selectedEmoji,
-//            imageData: data,
-//            distance: "0m"
-//        )
         do {
             let repository = PostRepository.shared
             let userId = UserDefaults.standard.string(forKey: UserDefaultsKey.userID) ?? ""
-            try await repository.post(userId: userId, content: caption, imageURL: "")
+            try await repository.post(userId: userId, content: caption, imageURL: selectedImage?.convertImageToBase64() ?? "")
         } catch {
             print("post error: \(error)")
         }

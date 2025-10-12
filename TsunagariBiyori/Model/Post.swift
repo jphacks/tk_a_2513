@@ -7,7 +7,7 @@ struct Post {
     let userName: String
     let userAvatar: UIImage?
     var content: String
-    let imageData: Data?        // ← 画像データ（追加）
+    let imageData: UIImage?        // ← 画像データ（追加）
     var likeCount: Int
     var commentCount: Int
     
@@ -18,7 +18,7 @@ struct Post {
         userName: String,
         userAvatar: UIImage? = nil,
         content: String,
-        imageData: Data? = nil,
+        imageData: UIImage? = nil,
         likeCount: Int,
         commentCount: Int
     ) {
