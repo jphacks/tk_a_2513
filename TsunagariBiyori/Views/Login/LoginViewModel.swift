@@ -69,7 +69,7 @@ class LoginViewModel: NSObject, ObservableObject {
         do {
             let response = try await repository.createUser(
                 name: userName,
-                profileUrl: "https://example.com/profile",
+                profileUrl: iconImage?.convertImageToBase64() ?? "",
                 latitude: latitude,
                 longitude: longitude
             )
