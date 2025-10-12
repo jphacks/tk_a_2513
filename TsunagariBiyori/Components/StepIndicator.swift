@@ -6,7 +6,7 @@ struct StepIndicator: View {
     
     var body: some View {
         Rectangle()
-            .fill(isActive || isCompleted ? Color.blue : Color.gray.opacity(0.3))
+            .fill(isActive || isCompleted ? Color.accent : Color.lightGray.opacity(0.3))
             .frame(height: 6)
             .cornerRadius(3)
     }

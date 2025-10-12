@@ -6,33 +6,33 @@ struct CaptionStepView: View {
     @ObservedObject var viewModel: PostCreationViewModel
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("今日の出来事を\n書いてみましょう")
-                .font(.system(size: 28, weight: .bold))
-                .foregroundColor(.white)
-                .lineSpacing(6)
-
-            ZStack(alignment: .topLeading) {
-                TextEditorWithDoneButton(text: $viewModel.caption)
-                    .frame(height: 200)
-                    .cornerRadius(12)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12)
-                            .stroke(Color.blue.opacity(0.3), lineWidth: 2)
-                    )
-
-                if viewModel.caption.isEmpty {
-                    Text("例: 今日は天気が良かったので、公園を散歩しました")
-                        .font(.system(size: 18))
-                        .foregroundColor(.gray)
-                        .italic()
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 12)
+            VStack(alignment: .leading, spacing: 16) {
+                Text("今日の出来事を\n書いてみましょう")
+                    .font(.honoka(size: 32))
+                    .foregroundColor(.brown)
+                    .lineSpacing(6)
+                
+                ZStack(alignment: .topLeading) {
+                    TextEditorWithDoneButton(text: $viewModel.caption)
+                        .frame(height: 200)
+                        .cornerRadius(12)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12)
+                                .stroke(Color.accent.opacity(0.3), lineWidth: 4)
+                        )
+                    
+                    if viewModel.caption.isEmpty {
+                        Text("テキストを入力")
+                            .font(.honoka(size: 18))
+                            .foregroundColor(.lightGray.opacity(0.5))
+                            .italic()
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 12)
+                    }
                 }
+                
+                Spacer()
             }
-
-            Spacer()
-        }
         .dismissKeyboardOnTap()
     }
 }
@@ -44,11 +44,6 @@ struct CaptionStepView: View {
         .ignoresSafeArea(.keyboard)
 }
 
-
-
-
-
-
 // MARK: - TextEditorWithDoneButton（UITextViewラッパー）
 struct TextEditorWithDoneButton: UIViewRepresentable {
     @Binding var text: String
@@ -56,11 +51,11 @@ struct TextEditorWithDoneButton: UIViewRepresentable {
     func makeUIView(context: Context) -> UITextView {
         let textView = UITextView()
         textView.font = UIFont.systemFont(ofSize: 22)
-        textView.textColor = .white
-        textView.backgroundColor = UIColor(white: 0.15, alpha: 1)
+        textView.textColor = .brown
+        textView.backgroundColor = .background
         textView.delegate = context.coordinator
         textView.returnKeyType = .done
-        textView.inputAccessoryView = makeAccessoryToolbar(for: textView)
+//        textView.inputAccessoryView = makeAccessoryToolbar(for: textView)
         return textView
     }
 
@@ -91,16 +86,16 @@ struct TextEditorWithDoneButton: UIViewRepresentable {
         }
     }
 
-    private func makeAccessoryToolbar(for textView: UITextView) -> UIToolbar {
-        let toolbar = UIToolbar()
-        toolbar.sizeToFit()
-
-        let spacer = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
-        let doneButton = UIBarButtonItem(title: "完了", style: .done, target: textView, action: #selector(textView.resignFirstResponder))
-
-        toolbar.items = [spacer, doneButton]
-        return toolbar
-    }
+//    private func makeAccessoryToolbar(for textView: UITextView) -> UIToolbar {
+//        let toolbar = UIToolbar()
+//        toolbar.sizeToFit()
+//
+//        let spacer = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
+//        let doneButton = UIBarButtonItem(title: "完了", style: .done, target: textView, action: #selector(textView.resignFirstResponder))
+//
+//        toolbar.items = [spacer, doneButton]
+//        return toolbar
+//    }
 }
 
 // MARK: - KeyboardDismissModifier（汎用：背景タップでキーボード閉じる）

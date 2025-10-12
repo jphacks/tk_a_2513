@@ -13,10 +13,12 @@ struct PostCardView: View {
                 // 写真背景（ぼかし＋薄く）
                 Image(uiImage: uiImage)
                     .resizable()
-                    .scaledToFill()
+                    .scaledToFit()
+                    .frame(width: 200, height: 400)
                     .blur(radius: 80)
                     .opacity(0.25)
                     .ignoresSafeArea()
+//                    .padding(.horizontal, 20)
             } else if let emoji = post.emoji {
                 // 絵文字背景
                 Text(emoji)
@@ -68,9 +70,10 @@ struct PostCardView: View {
                         Image(uiImage: uiImage)
                             .resizable()
                             .scaledToFit()
-                            .frame(maxHeight: 300)
+                            .frame(maxWidth: .infinity)
                             .cornerRadius(20)
                             .shadow(radius: 10)
+                            .padding(.horizontal, 40)
                     } else if let emoji = post.emoji {
                         // 絵文字投稿
                         Text(emoji)

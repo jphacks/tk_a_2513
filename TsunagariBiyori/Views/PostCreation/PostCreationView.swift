@@ -7,8 +7,7 @@ struct PostCreationView: View {
     
     var body: some View {
         ZStack {
-            Color(red: 0.1, green: 0.1, blue: 0.1)
-                .ignoresSafeArea()
+            Color.background.ignoresSafeArea()
             
             VStack(spacing: 0) {
                 // ヘッダー
@@ -21,15 +20,13 @@ struct PostCreationView: View {
                 // コンテンツ
                 Group {
                     switch viewModel.currentStep {
+                    case .photo:
+                            PhotoStepView(viewModel: viewModel)
+                                .padding(24)
                     case .caption:
                         CaptionStepView(viewModel: viewModel)
                             .padding(24)
                             .frame(maxHeight: .infinity, alignment: .top) // ← スクロールさせない
-
-                    case .photo:
-                            PhotoStepView(viewModel: viewModel)
-                                .padding(24)
-
                     case .confirm:
                         ConfirmStepView(viewModel: viewModel)
                             .padding(24)
@@ -39,6 +36,7 @@ struct PostCreationView: View {
                 
                 // 次へボタン
                 nextButton
+                Spacer()
             }
         }
     }
@@ -46,17 +44,17 @@ struct PostCreationView: View {
     private var header: some View {
         HStack {
             Button(action: handleBack) {
-                Image(systemName: viewModel.currentStep == .caption ? "xmark" : "chevron.left")
+                Image(systemName: viewModel.currentStep == .photo ? "xmark" : "chevron.left")
                     .font(.system(size: 28))
-                    .foregroundColor(.white)
+                    .foregroundColor(.brown)
                     .frame(width: 44, height: 44)
             }
             
             Spacer()
             
             Text(viewModel.stepTitle)
-                .font(.system(size: 30, weight: .bold))
-                .foregroundColor(.white)
+                .font(.honoka(size: 30))
+                .foregroundColor(.brown)
             
             Spacer()
             
@@ -69,9 +67,9 @@ struct PostCreationView: View {
     
     private var stepIndicator: some View {
         HStack(spacing: 12) {
-            StepIndicator(isActive: true, isCompleted: viewModel.currentStep != .caption)
+            StepIndicator(isActive: true, isCompleted: viewModel.currentStep != .photo)
             StepIndicator(
-                isActive: viewModel.currentStep == .photo || viewModel.currentStep == .confirm,
+                isActive: viewModel.currentStep == .caption || viewModel.currentStep == .confirm,
                 isCompleted: viewModel.currentStep == .confirm
             )
             StepIndicator(isActive: viewModel.currentStep == .confirm, isCompleted: false)
@@ -82,11 +80,11 @@ struct PostCreationView: View {
     private var nextButton: some View {
         Button(action: handleNext) {
             Text(viewModel.nextButtonText)
-                .font(.system(size: 26, weight: .bold))
-                .foregroundColor(.white)
+                .font(.honoka(size: 26))
+                .foregroundColor(.background)
                 .frame(maxWidth: .infinity)
                 .frame(height: 70)
-                .background(viewModel.canProceed ? Color.blue : Color.gray)
+                .background(viewModel.canProceed ? Color.accent : Color.gray)
                 .cornerRadius(16)
         }
         .disabled(!viewModel.canProceed)
@@ -94,7 +92,7 @@ struct PostCreationView: View {
     }
     
     private func handleBack() {
-        if viewModel.currentStep == .caption {
+        if viewModel.currentStep == .photo {
             dismiss()
         } else {
             viewModel.goToPreviousStep()
@@ -110,4 +108,8 @@ struct PostCreationView: View {
             viewModel.goToNextStep()
         }
     }
+}
+
+#Preview {
+    TimelineView()
 }
