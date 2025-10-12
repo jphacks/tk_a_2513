@@ -11,6 +11,7 @@ struct CaptionStepView: View {
                     .font(.honoka(size: 32))
                     .foregroundColor(.brown)
                     .lineSpacing(6)
+                    .frame(maxWidth: .infinity, alignment: .center)
                 
                 ZStack(alignment: .topLeading) {
                     TextEditorWithDoneButton(text: $viewModel.caption)

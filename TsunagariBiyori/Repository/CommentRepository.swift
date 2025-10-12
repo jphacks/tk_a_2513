@@ -72,7 +72,7 @@ class CommentRepository: CommentRepositoryProtocol {
 
     func getComment(post_id: Int, page: Int, limit: Int) async throws -> CommentGETResponse {
         let env = try! LoadEnv()
-        let rawURL: String = env.value("REGISTER_API_URL")!
+        let rawURL: String = env.value("TUNAGARI_API_URL")!
         
         // URLにクエリパラメータを追加
         var urlComponents = URLComponents(string: rawURL)

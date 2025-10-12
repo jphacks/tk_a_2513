@@ -25,7 +25,7 @@ struct CommentView: View {
                     
                     Spacer()
                     
-                    Text("コメント \(viewModel.post.comments.count)件")
+                    Text("コメント \(viewModel.post.commentCount)件")
                         .font(.system(size: 28, weight: .bold))
                         .foregroundColor(.white)
                     
@@ -41,7 +41,7 @@ struct CommentView: View {
                 
                 // コメント一覧
                 ScrollView {
-                    if viewModel.post.comments.isEmpty {
+                    if viewModel.post.commentCount == 0 {
                         VStack(spacing: 16) {
                             Spacer()
                             Text("💬")
@@ -54,7 +54,7 @@ struct CommentView: View {
                         .frame(height: 400)
                     } else {
                         VStack(spacing: 16) {
-                            ForEach(viewModel.post.comments) { comment in
+                            ForEach(viewModel.comments) { comment in
                                 CommentRowView(comment: comment)
                             }
                         }

@@ -16,8 +16,17 @@ struct CreateUserRequest: Codable {
     }
 }
 
+struct FetchUserRequest: Codable {
+    let uid: String
+}
+
 // MARK: - API Response
 struct CreateUserResponse: Codable {
+    let message: String
+    let user: UserData
+}
+
+struct FetchUserResponse: Codable {
     let message: String
     let user: UserData
 }
@@ -26,8 +35,8 @@ struct UserData: Codable {
     let uid: String
     let name: String
     let profileUrl: String
-    let latitude: Double
-    let longitude: Double
+    let latitude: Double?
+    let longitude: Double?
 
     enum CodingKeys: String, CodingKey {
         case uid

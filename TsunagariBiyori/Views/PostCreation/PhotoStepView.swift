@@ -10,15 +10,17 @@ struct PhotoStepView: View {
         ZStack {
             Color.background.ignoresSafeArea()
             VStack(alignment: .leading, spacing: 20) {
-                Text("写真やスタンプを\n追加しますか？")
+                Text("写真を追加します")
                     .font(.honoka(size: 32))
                     .foregroundColor(.brown)
                     .lineSpacing(8)
+                    .frame(maxWidth: .infinity, alignment: .center)
                 
                 Text("なくても投稿できます。\nお好みで追加しましょう")
                     .font(.honoka(size: 24))
                     .foregroundColor(.brown)
                     .lineSpacing(6)
+                    .frame(maxWidth: .infinity, alignment: .center)
                 
                 PhotosPicker (
                     selection: $selectedItem,
