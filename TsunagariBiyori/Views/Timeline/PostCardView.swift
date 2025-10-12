@@ -20,7 +20,6 @@ struct PostCardView: View {
                     .blur(radius: 80)
                     .opacity(0.25)
                     .ignoresSafeArea()
-//                    .padding(.horizontal, 20)
             }
             
             VStack(spacing: 0) {
@@ -34,7 +33,7 @@ struct PostCardView: View {
                             .clipShape(Circle())
                             .foregroundColor(.white)
                     }
-
+                    
                     VStack(alignment: .leading, spacing: 4) {
                         Text(post.userName)
                             .font(.honoka(size: 40))
@@ -43,16 +42,8 @@ struct PostCardView: View {
                         
                         HStack(spacing: 12) {
                             Image(systemName: "mappin.circle.fill")
-                                .font(.honoka(size: 20))
-                            Text(post.distance)
-                                .font(.honoka(size: 20))
-                                .foregroundColor(Color.brown)
-                            Text(post.relativeTime)
-                                .font(.honoka(size: 20))
-                                .foregroundColor(Color.brown)
+                                .font(.system(size: 20))
                         }
-                        //.foregroundColor(.white)
-                       // .shadow(radius: 5)
                     }
                     Spacer()
                 }
@@ -98,22 +89,18 @@ struct PostCardView: View {
                 
                 ReactionButton(
                     icon: "heart.fill",
-                    count: post.reactions.like,
+                    count: post.likeCount,
                     text: "いいね",
-                    isActive: post.userReaction == .like,
                     activeColor: .red
                 ) {
-                    if post.userReaction != .like {
-                        SoundPlayer.playSound(named: "likeSound")
-                    }
+                    SoundPlayer.playSound(named: "likeSound")
                     onReaction(.like)
                 }
                 
                 ReactionButton(
                     icon: "message.fill",
-                    count: post.comments.count,
+                    count: post.commentCount,
                     text: "はなす",
-                    isActive: false,
                     activeColor: .blue
                 ) {
                     onCommentTap()

@@ -4,7 +4,6 @@ struct ReactionButton: View {
     let icon: String
     let count: Int
     let text: String
-    let isActive: Bool
     let activeColor: Color
     let action: () -> Void
     
@@ -13,8 +12,10 @@ struct ReactionButton: View {
             VStack(spacing: 8) {
                 ZStack {
                     Circle()
-                        .fill(isActive ? activeColor.opacity(0.5) : Color.lightGray.opacity(0.5))
+//                        .fill(isActive ? activeColor.opacity(0.5) : Color.lightGray.opacity(0.5))
+                        .fill(activeColor).opacity(0.5)
                         .frame(width: 74, height: 74)
+
                     
                     VStack {
                         Image(systemName: icon)
@@ -23,7 +24,7 @@ struct ReactionButton: View {
                         
                         Text(text)
                             .font(.honoka(size: 17))
-                            .foregroundStyle(isActive ? Color.white : Color.brown)
+                            .foregroundStyle(Color.brown)                            /*.foregroundStyle(isActive ? Color.white : Color.brown)*/
                     }
                 }
                 
@@ -33,17 +34,5 @@ struct ReactionButton: View {
                     .shadow(radius: 5)
             }
         }
-    }
-}
-
-#Preview {
-    ReactionButton(
-        icon: "heart.fill",
-        count: 2,
-        text: "いいね",
-        isActive: true,
-        activeColor: .red
-    ) {
-       print()
     }
 }
