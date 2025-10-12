@@ -15,9 +15,7 @@ class PostCreationViewModel: ObservableObject {
     @Published var selectedEmoji: String = ""
     @Published var isValid = false
     @Published var selectedImage: UIImage? = nil   // ← ここに写真を保持
-    
-//    let emojis = ["🌸", "🌻", "🌺", "🍀", "🌈", "☀️", "⭐️", "🎉", "🎊", "🎁", "☕️", "🍰", "🍜", "🐕", "🐈", "🦋"]
-    
+        
     private var cancellables = Set<AnyCancellable>()
     
     init() {
@@ -95,16 +93,24 @@ class PostCreationViewModel: ObservableObject {
         }
     }
     
-    func createPost() -> Post {
+    func createPost() async {
         let data = selectedImage?.jpegData(compressionQuality: 0.85)
-        return Post(
-            userName: "あなた",
-            userAvatar: UIImage(systemName: "person.fill"),
-            content: caption,
-            emoji: selectedEmoji.isEmpty ? nil : selectedEmoji,
-            imageData: data,
-            distance: "0m"
-        )
+//        return Post(
+//            userName: "あなた",
+//            userAvatar: UIImage(systemName: "person.fill"),
+//            content: caption,
+//            emoji: selectedEmoji.isEmpty ? nil : selectedEmoji,
+//            imageData: data,
+//            distance: "0m"
+//        )
+        do {
+            let repository = PostRepository.shared
+            let userId = UserDefaults.standard.string(forKey: UserDefaultsKey.userID) ?? ""
+            try await repository.post(userId: userId, content: caption, imageURL: "")
+        } catch {
+            print("post error: \(error)")
+        }
+        
     }
     
     // 画像込みの送信用ペイロードが必要な場合の例（任意）

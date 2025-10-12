@@ -100,12 +100,13 @@ struct PostCreationView: View {
     }
     
     private func handleNext() {
-        if viewModel.currentStep == .confirm {
-            let newPost = viewModel.createPost()
-            timelineViewModel.addPost(newPost)
-            dismiss()
-        } else {
-            viewModel.goToNextStep()
+        Task {
+            if viewModel.currentStep == .confirm {
+                await viewModel.createPost()
+                dismiss()
+            } else {
+                viewModel.goToNextStep()
+            }
         }
     }
 }

@@ -13,16 +13,15 @@ struct TimelineView: View {
     
     var body: some View {
         ZStack {
-            // ---- あなたの既存UI ----
-            Color.black.ignoresSafeArea()
-            
+            Color.background.ignoresSafeArea()
+          
             ScrollView(.vertical) {
                 LazyVStack(spacing: 0) {
                     ForEach(viewModel.posts, id: \.id) { post in
                         PostCardView(
                             post: post,
                             onReaction: { type in
-                                viewModel.toggleReaction(type, for: post)
+                                viewModel.toggleReaction(for: post)
                             },
                             onCommentTap: {
                                 selectedPost = post
@@ -46,20 +45,17 @@ struct TimelineView: View {
                 HStack {
                     Spacer()
                     Button(action: { showPostCreation = true }) {
-                        ZStack {
-                            LinearGradient(colors: [.pink, .purple], startPoint: .topLeading, endPoint: .bottomTrailing)
-                                .frame(width: 70, height: 70)
-                                .clipShape(Circle())
-                                .shadow(color: .black.opacity(0.3), radius: 10, x: 0, y: 5)
-                            Text("+")
-                                .font(.system(size: 50, weight: .light))
-                                .foregroundColor(.white)
-                                .offset(y: -2)
-                        }
+                        Text("投稿")
+                            .font(.honoka(size: 38))
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 24)
+                            .padding(.vertical, 19)
+                            .background(Color.accent)
+                            .clipShape(Capsule())
                     }
-                    .padding(.trailing, 20)
-                    .padding(.bottom, 10)
                 }
+                .padding(.trailing, 20)
+                .padding(.bottom, 10)
             }
         }
         // ✅ 表示トリガは task の方が安定（初回描画後に走る）

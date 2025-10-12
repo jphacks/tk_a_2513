@@ -2,55 +2,42 @@ import Foundation
 import UIKit
 
 struct Post {
-    let id: UUID
-    let userId: UUID
+    let id: Int
+    let userId: String
     let userName: String
     let userAvatar: UIImage?
     var content: String
-    var emoji: String?
     let imageData: Data?        // ← 画像データ（追加）
-    let timestamp: Date
-    let distance: String
-    var reactions: Reactions
-    var userReaction: ReactionType?
-    var comments: [Comment]
+    var likeCount: Int
+    var commentCount: Int
+    
 
     init(
-        id: UUID = UUID(),
-        userId: UUID = UUID(),
+        id: Int,
+        userId: String,
         userName: String,
         userAvatar: UIImage? = nil,
         content: String,
-        emoji: String? = nil,
         imageData: Data? = nil,
-        timestamp: Date = Date(),
-        distance: String,
-        reactions: Reactions = Reactions(),
-        userReaction: ReactionType? = nil,
-        comments: [Comment] = []
+        likeCount: Int,
+        commentCount: Int
     ) {
         self.id = id
         self.userId = userId
         self.userName = userName
         self.userAvatar = userAvatar ?? UIImage(systemName: "person.fill")
         self.content = content
-        self.emoji = emoji
         self.imageData = imageData
-        self.timestamp = timestamp
-        self.distance = distance
-        self.reactions = reactions
-        self.userReaction = userReaction
-        self.comments = comments
+        self.likeCount = likeCount
+        self.commentCount = commentCount
     }
     
-    var relativeTime: String {
-        let formatter = RelativeDateTimeFormatter()
-        formatter.unitsStyle = .full
-        formatter.locale = Locale(identifier: "ja_JP")
-        return formatter.localizedString(for: timestamp, relativeTo: Date())
-    }
-    
-    
+//    var relativeTime: String {
+//        let formatter = RelativeDateTimeFormatter()
+//        formatter.unitsStyle = .full
+//        formatter.locale = Locale(identifier: "ja_JP")
+//        return formatter.localizedString(for: timestamp, relativeTo: Date())
+//    }
 }
 
 struct Reactions {
